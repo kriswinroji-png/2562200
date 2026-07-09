@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int heuristic(int state, int goal)
+{
+    return abs(goal - state);
+}
+
+int main()
+{
+    int start = 2;
+    int goal = 10;
+    int current = start;
+
+    printf("Greedy Best First Search\n");
+    printf("Path: ");
+
+    while(current != goal)
+    {
+        printf("%d -> ", current);
+
+        if(current < goal)
+            current++;
+        else
+            current--;
+
+        printf("(h=%d) ", heuristic(current, goal));
+    }
+
+    printf("%d\nGoal Reached!\n", goal);
+
+    return 0;
+}
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int heuristic(int state, int goal)
+{
+    return abs(goal - state);
+}
+
+int main()
+{
+    int start = 2;
+    int goal = 10;
+    int current = start;
+    int g = 0;
+
+    printf("A* Search\n");
+    printf("Path: ");
+
+    while(current != goal)
+    {
+        int h = heuristic(current, goal);
+        int f = g + h;
+
+        printf("%d(f=%d) -> ", current, f);
+
+        if(current < goal)
+            current++;
+        else
+            current--;
+
+        g++;
+    }
+
+    printf("%d\nGoal Reached!\n", goal);
+
+    return 0;
+}
